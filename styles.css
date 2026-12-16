@@ -166,7 +166,7 @@ h1 {
   line-height: .9;
   letter-spacing: -.015em;
   text-transform: uppercase;
-  max-width: 15ch;
+  max-width: 19ch;
 }
 
 .hero-foot {
@@ -522,6 +522,7 @@ body.lb-open { overflow: hidden; }
 @media (max-width: 720px) {
   :root { --pad: 18px; }
   .hero { padding-top: 48px; }
+  h1 { font-size: clamp(38px, 8.6vw, 116px); }
   .grid.three, .grid.two { grid-template-columns: minmax(0, 1fr); }
   .skin-pair { grid-template-columns: minmax(0, 1fr); margin-top: 26px; }
   .section-head { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; }
