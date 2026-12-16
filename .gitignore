@@ -1,0 +1,17 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Source files — not for the public site
+*.psd
+*.ai
+*.sketch
+*.indd
+*.zip
+
+# Dependencies / local tooling
+node_modules/
+.wrangler/
+.env
+.env.*

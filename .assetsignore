@@ -1,0 +1,33 @@
+# Everything listed here is NOT uploaded to the public site.
+# Same syntax as .gitignore, relative to the assets directory (the repo root).
+
+# Version control and tooling
+.git/
+.github/
+.gitignore
+.assetsignore
+.wrangler/
+node_modules/
+wrangler.toml
+worker.js
+package.json
+package-lock.json
+
+# Documentation
+*.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Source files — not for the public site
+*.psd
+*.ai
+*.sketch
+*.indd
+*.zip
+
+# Dependencies / local tooling
+.env
+.env.*

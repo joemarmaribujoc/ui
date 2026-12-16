@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The last 10% — Customer journey · Joemar Maribujoc</title>
+<meta name="description" content="A customer-journey study of the Growtopia Shop: audit, journey map, annotated wireframes and a recovery path. Personal study by Joemar Maribujoc, not a shipped redesign or an official Ubisoft document.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="journey-dark.css">
+
+<style>
+  /* header matched to the home page */
+  .site-head{
+    height:62px;gap:24px;
+    padding-left:max(28px, calc((100% - 1360px) / 2 + 28px));
+    padding-right:max(28px, calc((100% - 1360px) / 2 + 28px));
+    background:rgba(9,9,10,.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid #272A2A;
+  }
+  .wordmark{
+    font-family:"Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",Arial,sans-serif;
+    font-size:21px;font-weight:700;letter-spacing:.02em;text-transform:none;color:#ECEAE4;
+  }
+  .wordmark .dot{display:none}
+  .site-head nav{gap:22px}
+  .site-head nav a{
+    font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:11px;
+    font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#8B8B90;
+  }
+  .site-head nav a:hover{color:#ECEAE4}
+  .head-back{
+    font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;color:#ECEAE4;border:1px solid rgba(236,234,228,.28);
+    padding:7px 11px;border-radius:2px;text-decoration:none;white-space:nowrap;
+  }
+  .head-back:hover,.head-back:focus-visible{
+    border-color:#D4FF3F;color:#D4FF3F;
+  }
+</style>
+
+</head>
+<body>
+
+<header class="site-head">
+  <a class="wordmark" href="../../index.html#work" aria-label="Joemar Maribujoc, back to selected work">JM<i class="dot" aria-hidden="true"></i></a>
+  <nav aria-label="Case study sections">
+    <a href="#audit">Audit</a>
+    <a href="#journey">Journey</a>
+    <a href="#prototype">Wireframe</a>
+    <a href="#decisions">Decisions</a>
+    <a href="#measure">Measure</a>
+    <a href="#truth">Limits</a>
+  </nav>
+  <a class="head-back" href="../../index.html#work">← All work</a>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Growtopia Shop · customer journey study · December 2026</p>
+      <h1>The last 10%</h1>
+      <p class="hero-lede">A wireframe for the part of a purchase where trust is decided: the bundle, the payment, and the ten minutes after it.</p>
+      <p class="hero-note">I worked on this store and its previous version on the Growtopia team at Ubisoft Abu Dhabi. This study audits the live Xsolla-hosted shop in one session and proposes a clearer flow. It is a personal study, not a shipped redesign.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#prototype">Open the wireframe</a>
+        <a class="btn btn-quiet" href="#truth">Read the limits</a>
+      </div>
+    </div>
+
+    <aside class="context-card">
+      <p class="context-label">What this is</p>
+      <p>A customer-journey study of the Growtopia Shop, which I worked on at Ubisoft Abu Dhabi. It audits the live store in one session and proposes a clearer purchase flow, using the real offer names, prices and bundle contents.</p>
+      <p class="context-label">What it is not</p>
+      <p>Not a shipped redesign, and not an official Ubisoft or Xsolla document. No proprietary art is reproduced, and I did not review the code or analytics. The interface and order data are fictional.</p>
+      <p class="context-label">Why this journey</p>
+      <p>Browsing is easy. The purchase gets harder at the bundle decision, the account ask, and the silence after payment.</p>
+      <p class="context-meta">Background: Growtopia team, Ubisoft Abu Dhabi<br>This study: research, journey design, wireframes, copy<br>Scope: 6 stages, 9 screens</p>
+    </aside>
+  </section>
+
+  <section class="section" id="audit">
+    <div class="section-head">
+      <p class="section-num">01 / Audit</p>
+      <h2>Six things the live store makes harder than they need to be</h2>
+      <p class="section-lede">I walked through the store once. I did not review its code or analytics, so some friction may belong to the Xsolla platform. The responses stay inside what content and UX can change.</p>
+    </div>
+
+    <div class="audit-grid">
+      <article class="audit-card">
+        <p class="audit-index">01</p>
+        <h3>BUY asks for an account before it shows an order</h3>
+        <p class="audit-evidence">Selecting a bundle opened a “Log in with Grow ID” modal. No total, delivery target or next step was visible.</p>
+        <p class="audit-response"><span>Response</span> Ask after the bundle is understood, explain why, and keep the order summary visible.</p>
+      </article>
+
+      <article class="audit-card">
+        <p class="audit-index">02</p>
+        <h3>Every card has two purchase actions</h3>
+        <p class="audit-evidence">A large BUY button sat next to an icon-only add-to-cart control. The cart badge incremented with no confirmation.</p>
+        <p class="audit-response"><span>Response</span> One primary action per card. Add-to-cart belongs in the detail view.</p>
+      </article>
+
+      <article class="audit-card">
+        <p class="audit-index">03</p>
+        <h3>Bundle value is written in icon shorthand</h3>
+        <p class="audit-evidence">Cards showed Megaphone, Growtoken and World Lock icons as “x1 x2 x630” and Gems as “x2.500.000”. The items were only identifiable by their artwork.</p>
+        <p class="audit-response"><span>Response</span> Name every item in text, show the gem total, and add price per million gems.</p>
+      </article>
+
+      <article class="audit-card">
+        <p class="audit-index">04</p>
+        <h3>The install prompt sits on top of commerce</h3>
+        <p class="audit-evidence">A home-screen install banner overlapped the featured offer in the captured session.</p>
+        <p class="audit-response"><span>Response</span> Move install prompts to an idle or post-purchase moment, never over a product or CTA.</p>
+      </article>
+
+      <article class="audit-card">
+        <p class="audit-index">05</p>
+        <h3>Checkout is one dense modal</h3>
+        <p class="audit-evidence">Cart summary, promo code, payment fields, payment methods and support competed inside a two-pane overlay.</p>
+        <p class="audit-response"><span>Response</span> Split review and payment. One decision per screen, with a persistent order summary.</p>
+      </article>
+
+      <article class="audit-card">
+        <p class="audit-index">06</p>
+        <h3>The post-purchase state is invisible from the buy path</h3>
+        <p class="audit-evidence">Nothing in the browse, login or checkout flow said how delivery would be confirmed, what the order ID would be, or where to go if it failed.</p>
+        <p class="audit-response"><span>Response</span> Design processing, success and failure as real screens, not as toasts.</p>
+      </article>
+    </div>
+
+    <p class="section-note">Several cards rendered without imagery in the captured session. That may be lazy loading. The wireframe does not depend on art.</p>
+  </section>
+
+  <section class="section" id="journey">
+    <div class="section-head">
+      <p class="section-num">02 / Customer journey map</p>
+      <h2>Six stages, one trust curve</h2>
+      <p class="section-lede">The map shows what the customer does, what they are trying to answer, where the journey happens, and what the design has to fix. Confidence drops at the account ask and the pay button. It recovers only when delivery is confirmed.</p>
+    </div>
+
+    <div class="map-legend" aria-hidden="true">
+      <span><i class="legend-dot legend-dot--exp"></i> Customer experience</span>
+      <span><i class="legend-dot legend-dot--design"></i> Design and measurement</span>
+      <span class="map-legend-hint">Scroll sideways on a small screen.</span>
+    </div>
+
+    <div class="map-scroll" tabindex="0" role="region" aria-label="Customer journey map. Scroll horizontally to see all six stages.">
+      <div class="map-canvas">
+        <div class="map-curve" aria-hidden="true">
+          <div class="map-curve-head">
+            <span>Customer confidence</span>
+            <span>The emotional arc</span>
+          </div>
+          <div class="map-curve-plot">
+            <svg viewBox="0 0 600 100" preserveAspectRatio="none">
+              <line class="map-baseline" x1="0" y1="86" x2="600" y2="86"></line>
+              <path class="map-path" d="M 50 30 C 80 30 120 38 150 44 C 180 50 220 70 250 74 C 280 78 320 82 350 80 C 380 78 420 28 450 26 C 480 24 520 34 550 40"></path>
+            </svg>
+            <span class="curve-dot" style="left: 8.333%; top: 30%"></span>
+            <span class="curve-dot" style="left: 25%; top: 44%"></span>
+            <span class="curve-dot" style="left: 41.667%; top: 74%"></span>
+            <span class="curve-dot" style="left: 58.333%; top: 80%"></span>
+            <span class="curve-dot" style="left: 75%; top: 26%"></span>
+            <span class="curve-dot" style="left: 91.667%; top: 40%"></span>
+          </div>
+          <div class="map-curve-notes">
+            <span>Confident on arrival</span>
+            <span class="map-curve-note-dip">Lowest at the account ask and payment</span>
+            <span>Relief on delivery</span>
+            <span>Recovery path</span>
+          </div>
+        </div>
+
+        <table class="map-table">
+          <colgroup>
+            <col style="width: 140px">
+            <col><col><col><col><col><col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col" class="map-corner">Stage</th>
+              <th scope="col"><button class="map-stage" type="button" data-map-screen="home"><span class="map-stage-num">01</span><strong>Discover</strong><span class="map-stage-screen">Shop home</span></button></th>
+              <th scope="col"><button class="map-stage" type="button" data-map-screen="bundle"><span class="map-stage-num">02</span><strong>Compare</strong><span class="map-stage-screen">Bundle detail</span></button></th>
+              <th scope="col"><button class="map-stage" type="button" data-map-screen="account"><span class="map-stage-num">03</span><strong>Commit</strong><span class="map-stage-screen">Account link</span></button></th>
+              <th scope="col"><button class="map-stage" type="button" data-map-screen="payment"><span class="map-stage-num">04</span><strong>Pay</strong><span class="map-stage-screen">Payment</span></button></th>
+              <th scope="col"><button class="map-stage" type="button" data-map-screen="success"><span class="map-stage-num">05</span><strong>Receive</strong><span class="map-stage-screen">Delivered</span></button></th>
+              <th scope="col"><button class="map-stage" type="button" data-map-screen="failure"><span class="map-stage-num">06</span><strong>Recover</strong><span class="map-stage-screen">Declined</span><span class="map-branch">Only if it fails</span></button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="map-row map-row--exp">
+              <th scope="row" class="map-row-label"><i class="legend-dot legend-dot--exp"></i>Customer action</th>
+              <td>Lands on the shop and scans the offers.</td>
+              <td>Opens a bundle and compares what is inside.</td>
+              <td>Enters the game account that receives the purchase.</td>
+              <td>Reviews the total and pays.</td>
+              <td>Waits for delivery and checks the account.</td>
+              <td>Retries a payment or checks an order.</td>
+            </tr>
+            <tr class="map-row map-row--exp">
+              <th scope="row" class="map-row-label"><i class="legend-dot legend-dot--exp"></i>Trying to answer</th>
+              <td>Is this the right shop, in the right currency?</td>
+              <td>Which bundle is worth the money?</td>
+              <td>Why is this needed, and is it the right account?</td>
+              <td>Is this safe, and what will be charged?</td>
+              <td>Did it arrive?</td>
+              <td>Was I charged, and what are my options?</td>
+            </tr>
+            <tr class="map-row map-row--exp">
+              <th scope="row" class="map-row-label"><i class="legend-dot legend-dot--exp"></i>Touchpoint</th>
+              <td>Shop home, category, featured offer.</td>
+              <td>Bundle detail, contents, unit price.</td>
+              <td>Account link, ID helper, order summary.</td>
+              <td>Review, payment, receipt email.</td>
+              <td>Processing, delivered, receipt.</td>
+              <td>Declined, order status, support.</td>
+            </tr>
+            <tr class="map-row map-row--design">
+              <th scope="row" class="map-row-label"><i class="legend-dot legend-dot--design"></i>Friction</th>
+              <td>Wrong region or currency. The install prompt covers the offer.</td>
+              <td>Value hidden in icon shorthand. No per-million price. Items named only in artwork.</td>
+              <td>Login wall before order context. Wrong ID is easy to enter.</td>
+              <td>Dense modal. VAT late. Double-charge fear.</td>
+              <td>Silence after payment. No order ID.</td>
+              <td>Generic error. Cart lost. No record of the attempt.</td>
+            </tr>
+            <tr class="map-row map-row--design">
+              <th scope="row" class="map-row-label"><i class="legend-dot legend-dot--design"></i>Design response</th>
+              <td>Currency, VAT and support above the offers. Install prompt moved.</td>
+              <td>Name Gems, World Locks, Growtokens and Megaphones. Show price per million gems.</td>
+              <td>Ask after intent. Explain the field. Show the ID again.</td>
+              <td>Split review and payment. One total. Explicit charge state.</td>
+              <td>Order ID, amount, account, time, and a 10-minute recovery link.</td>
+              <td>State the charge. Keep the cart. Show status and a retry.</td>
+            </tr>
+            <tr class="map-row map-row--design">
+              <th scope="row" class="map-row-label"><i class="legend-dot legend-dot--design"></i>Measure</th>
+              <td>Shop-to-bundle clicks.</td>
+              <td>Bundle-to-checkout rate.</td>
+              <td>Account-link completion. Wrong-ID contacts.</td>
+              <td>Payment success. Duplicate-charge contacts.</td>
+              <td>Time to delivery. Support contacts.</td>
+              <td>Retry success. Self-serve resolution.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="map-hint">Select a stage to open its screen in the wireframe below.</p>
+  </section>
+
+  <section class="section section-wide" id="prototype">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="section-num">03 / Wireframe</p>
+        <h2>Click through the proposed journey</h2>
+        <p class="section-lede">Grayscale on purpose. The structure should stand without art direction. Orange numbers refer to the notes; they are not part of the interface. Offer names, prices and contents come from the live shop's public catalog API on 7 December 2026. The interface, account and order data are fictional.</p>
+      </div>
+      <div class="prototype-controls" aria-label="Wireframe controls">
+        <div class="seg" role="group" aria-label="Preview device">
+          <button type="button" class="is-on" data-device="desktop">Desktop</button>
+          <button type="button" data-device="mobile">Mobile</button>
+        </div>
+        <button type="button" class="control-btn" id="notes-toggle" aria-pressed="true">Hide notes</button>
+        <button type="button" class="control-btn" id="reset-flow">Reset flow</button>
+      </div>
+    </div>
+
+    <div class="prototype-grid" id="prototype-grid">
+      <aside class="step-rail" aria-label="Proposed journey steps">
+        <p class="rail-kicker">Proposed journey</p>
+        <ol id="step-list"></ol>
+      </aside>
+
+      <div class="stage">
+        <div class="device is-desktop" id="device">
+          <div class="browser-bar">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="browser-url">shop.growtopiagame.com/gems</span>
+            <span class="browser-secure">Secure</span>
+          </div>
+          <div class="mobile-bar" aria-hidden="true">
+            <span class="mobile-time">14:02</span>
+            <span class="mobile-notch"></span>
+            <span class="mobile-signal">LTE</span>
+          </div>
+          <div class="wf" id="wf" aria-live="polite"></div>
+        </div>
+        <p class="stage-hint"><span class="legend-pin">1</span> Orange numbers map to the notes. Click the main buttons to move through the flow.</p>
+      </div>
+
+      <aside class="notes" id="notes">
+        <p class="notes-kicker">Screen notes</p>
+        <h3 id="notes-title">Shop home</h3>
+        <p class="notes-question" id="notes-question"></p>
+        <ol class="notes-list" id="notes-list"></ol>
+        <p class="notes-next" id="notes-next"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="decisions">
+    <div class="section-head">
+      <p class="section-num">04 / Decisions</p>
+      <h2>What changed, and what it costs</h2>
+      <p class="section-lede">I list what each change gives up. Otherwise the wireframe is a sales deck.</p>
+    </div>
+
+    <div class="decision-list">
+      <article class="decision">
+        <p class="decision-num">01</p>
+        <div>
+          <h3>One primary action per card</h3>
+          <p class="decision-body">BUY and add-to-cart compete on every tile. The proposal keeps “View bundle” as the only card action and moves add-to-cart into the detail view.</p>
+          <p class="decision-trade"><span>Tradeoff</span> Fewer impulse adds, but cleaner intent and fewer accidental carts.</p>
+        </div>
+      </article>
+
+      <article class="decision">
+        <p class="decision-num">02</p>
+        <div>
+          <h3>Ask for the account after intent, before payment</h3>
+          <p class="decision-body">The customer sees the bundle and total first, then gets a clear reason for the Grow ID, an example, and a check before money moves.</p>
+          <p class="decision-trade"><span>Tradeoff</span> One more step, but cheaper than paying for the wrong account.</p>
+        </div>
+      </article>
+
+      <article class="decision">
+        <p class="decision-num">03</p>
+        <div>
+          <h3>Put the unit price on the card</h3>
+          <p class="decision-body">“AED 11.14 per million gems on Gem Abundance, AED 15.60 on the featured pack” does work the customer would otherwise do badly. The unit price is gem-only, and the World Locks, Growtokens and Megaphones sit beside it. It also makes the weakest bundle obvious.</p>
+          <p class="decision-trade"><span>Tradeoff</span> Exposes poor value and may shift mix toward the best-value pack. That is useful for the buyer and the merchandiser.</p>
+        </div>
+      </article>
+
+      <article class="decision">
+        <p class="decision-num">04</p>
+        <div>
+          <h3>Split review and payment</h3>
+          <p class="decision-body">The cart is a review screen. Payment is a payment screen. The order summary stays visible on both, but the fields do not compete with the total.</p>
+          <p class="decision-trade"><span>Tradeoff</span> More screens, but each one has a single job and a visible way back.</p>
+        </div>
+      </article>
+
+      <article class="decision">
+        <p class="decision-num">05</p>
+        <div>
+          <h3>Design the post-purchase states</h3>
+          <p class="decision-body">Processing, success and failure are screens with copy, status and an exit. The order ID appears before the customer needs it.</p>
+          <p class="decision-trade"><span>Tradeoff</span> More states to build, test and maintain, and it is where support tickets are born.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="measure">
+    <div class="section-head">
+      <p class="section-num">05 / Measure</p>
+      <h2>What would prove this wrong</h2>
+      <p class="section-lede">There is no traffic data here, so there is no conversion claim. These are hypotheses with a measurement plan, including the numbers that would make me abandon them.</p>
+    </div>
+
+    <div class="measure-grid">
+      <div class="funnel" aria-label="Proposed measurement funnel">
+        <p class="funnel-label">Primary funnel</p>
+        <div class="funnel-step" style="--w:100%"><span>Shop view</span><b>100</b></div>
+        <div class="funnel-step" style="--w:74%"><span>Bundle view</span><b>74</b></div>
+        <div class="funnel-step" style="--w:46%"><span>Account linked</span><b>46</b></div>
+        <div class="funnel-step" style="--w:38%"><span>Checkout started</span><b>38</b></div>
+        <div class="funnel-step" style="--w:29%"><span>Payment submitted</span><b>29</b></div>
+        <div class="funnel-step" style="--w:27%"><span>Delivered</span><b>27</b></div>
+        <p class="funnel-note">Illustrative shape only. Replace every number with the real funnel before using this in an interview.</p>
+      </div>
+
+      <div class="measure-copy">
+        <h3>Metrics</h3>
+        <ul class="metric-list">
+          <li><span>Bundle to checkout</span><span>Primary</span></li>
+          <li><span>Account-link completion</span><span>Diagnostic</span></li>
+          <li><span>Payment success rate</span><span>Guardrail</span></li>
+          <li><span>Median time to delivery</span><span>Experience</span></li>
+          <li><span>Support contacts per 1,000 orders</span><span>Guardrail</span></li>
+          <li><span>Duplicate charges and refunds</span><span>Guardrail</span></li>
+        </ul>
+
+        <h3>Experiments worth running</h3>
+        <ol class="experiment-list">
+          <li>Unit price on the card, against the current icon shorthand.</li>
+          <li>One card CTA, against BUY plus add-to-cart.</li>
+          <li>Account ask after bundle view, against the current first-click login wall.</li>
+          <li>Failure copy that states “you have not been charged”, against a generic error.</li>
+        </ol>
+
+        <p class="measure-stop"><strong>Stop if:</strong> support contacts rise, average order value falls without a conversion gain, or payment success drops. A clearer journey that raises support costs is a loss.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="truth" id="truth">
+    <div class="truth-inner">
+      <p class="section-num">06 / Limits</p>
+      <h2>What this study does not prove</h2>
+
+      <ol class="truth-list">
+        <li>
+          <h3>This is a personal study, not a redesign.</h3>
+          <p>I worked on this store at Ubisoft Abu Dhabi, and I audited the live shop again for this study. What follows is my own proposal, not a company brief, an approved roadmap or a shipped outcome. It does not represent Ubisoft or Xsolla.</p>
+        </li>
+        <li>
+          <h3>The audit mixes observation with inference.</h3>
+          <p>I did not complete a purchase. I saw the login modal, the cart, the payment fields and the install prompt. I did not see the success screen, the delivery email or the real failure handling. The audit stays inside what one session showed.</p>
+        </li>
+        <li>
+          <h3>There is no conversion claim.</h3>
+          <p>No baseline, no traffic and no test. Every improvement here is a hypothesis. The measurement plan is the credible part. The screens are an argument, not proof.</p>
+        </li>
+        <li>
+          <h3>Some friction belongs to the platform.</h3>
+          <p>Xsolla’s authentication, payment methods and checkout may be fixed constraints. A wireframe can explain the account step and preserve the cart, but it cannot remove a platform requirement. The recommendations separate what content and UX can fix from what needs product or engineering.</p>
+        </li>
+        <li>
+          <h3>The argument carries the screens.</h3>
+          <p>The audit, the journey map and the tradeoffs are the work. The screens are evidence. A clean wireframe with a weak argument is still a weak argument.</p>
+        </li>
+      </ol>
+
+      <p class="truth-close">The narrow version of this is stronger: one live flow, six observed problems, one proposed journey, one measurement plan.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>A personal study by Joemar Maribujoc, who worked on the Growtopia Shop at Ubisoft Abu Dhabi. Offer names, prices and contents are from the live shop in December 2026. Interface, account and order data are fictional. Not an official Ubisoft or Xsolla document. Reference store ↗</p>
+  <a class="foot-back" href="../../index.html#work">Back to selected work →</a>
+</footer>
+
+<noscript>
+  <p class="noscript">The wireframe needs JavaScript. The audit, journey map and notes above still work without it.</p>
+</noscript>
+
+<script src="app.js"></script>
+<script src="journey-hover.js"></script>
+
+</body>
+</html>

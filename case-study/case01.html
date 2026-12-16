@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growtopia — Storefront Rebuild (2020) · Joemar Maribujoc</title>
+<meta name="description" content="Case study: leading the UI/UX redesign of Growtopia's in-game store. Information architecture, tile systems, purchase-flow clarity, and shipping in a live F2P economy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f3ec;
+    --paper-alt: #ede9df;
+    --nav-bg: #e6e4dd;
+    --ink: #14140f;
+    --ink-muted: #525149;
+    --rule: rgba(20, 20, 15, 0.14);
+    --signal: #ee4400;
+  --signal-deep: #c2410a;
+    --green-hero: radial-gradient(circle at 80% 18%, #1e4632 0%, #101a14 55%, #0b0f0c 100%);
+    --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body { background: var(--paper); color: var(--ink); }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .narrow {
+    max-width: 68ch;
+  }
+
+  /* Navigation */
+  .cs-nav {
+    background: var(--nav-bg);
+    color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+  }
+  .cs-nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cs-nav .brand {
+    color: var(--ink);
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+    transition: color 0.15s ease;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+  .cs-nav .brand .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #EE4400;
+    display: inline-block;
+  }
+  .cs-nav .back {
+    color: var(--ink-muted);
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .cs-nav a:hover {
+    color: var(--signal-deep);
+  }
+
+  /* Hero */
+  .cs-hero {
+    background: var(--green-hero);
+    color: var(--paper);
+    padding: 84px 0 76px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cs-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8fb89f;
+    margin-bottom: 20px;
+  }
+  .cs-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4.8vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    max-width: 22ch;
+    margin-bottom: 28px;
+  }
+  .cs-deck {
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+    color: rgba(246, 243, 236, 0.86);
+    max-width: 62ch;
+    margin-bottom: 52px;
+  }
+  .cs-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 24px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(246, 243, 236, 0.16);
+  }
+  .cs-meta dt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(246, 243, 236, 0.55);
+    margin-bottom: 4px;
+  }
+  .cs-meta dd {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--paper);
+  }
+
+  /* Sections & Editorial Rhythm */
+  .cs-section {
+    padding: 88px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cs-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+    color: var(--ink-muted);
+  }
+  .cs-label b {
+    color: var(--signal-deep);
+    font-weight: 500;
+  }
+  .cs-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    max-width: 24ch;
+  }
+  .cs-h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 48px 0 20px;
+  }
+
+  /* Paragraph Intent: Lead = Thesis, Copy = Grounded Mechanics, Pull = Principle */
+  .cs-lead {
+    font-size: 1.1875rem;
+    line-height: 1.58;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .cs-copy {
+    font-size: 1.025rem;
+    line-height: 1.72;
+    color: #26261f;
+    margin-bottom: 18px;
+  }
+  .cs-copy strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .cs-callout {
+    margin-top: 26px;
+    padding: 18px 22px;
+    background: var(--paper-alt);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  .cs-accent { color: var(--signal-deep); }
+
+  /* Figures */
+  .cs-figure {
+    margin-top: 48px;
+  }
+  .cs-frame {
+    background: #14140f;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .cs-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .cs-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .cs-caption {
+    display: flex;
+    gap: 14px;
+    margin-top: 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    max-width: 78ch;
+  }
+  .cs-caption span:first-child {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--signal-deep);
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+
+  /* Architecture Layers */
+  .cs-tiers {
+    margin-top: 36px;
+    border-top: 1px solid var(--rule);
+  }
+  .cs-tier {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cs-tier-n {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .cs-tier h3 {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .cs-tier p {
+    font-size: 0.975rem;
+    color: #2d2d25;
+    max-width: 62ch;
+  }
+  .cs-tier p + p { margin-top: 10px; }
+
+  /* Modal Anatomy */
+  .cs-anatomy {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 28px;
+    align-items: center;
+    background: var(--paper-alt);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 24px;
+  }
+  .cs-card-demo {
+    background: #14140f;
+    color: var(--paper);
+    border-radius: 6px;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .cs-card-demo .art {
+    padding: 44px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #1e3328, #14140f);
+    color: rgba(246, 243, 236, 0.75);
+    border-bottom: 1px solid rgba(246, 243, 236, 0.12);
+  }
+  .cs-card-demo .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+  }
+  .cs-card-demo .price {
+    background: var(--signal-deep);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .cs-spec {
+    list-style: none;
+    font-size: 14px;
+  }
+  .cs-spec li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cs-spec li:last-child { border-bottom: none; }
+  .cs-spec span {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .cs-spec b { font-weight: 500; text-align: right; }
+
+  /* Stats Grid */
+  .cs-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+  }
+  .cs-stat {
+    background: var(--paper-alt);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 24px 20px;
+  }
+  .cs-stat .num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
+  }
+  .cs-stat .u { font-size: 1.5rem; }
+  .cs-stat p {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  /* Bridge Box */
+  .cs-bridge {
+    margin-top: 44px;
+    padding: 28px 32px;
+    background: #14140f;
+    color: var(--paper);
+    border-radius: 6px;
+  }
+  .cs-bridge .cs-h3 {
+    margin-top: 0;
+    color: var(--paper);
+  }
+  .cs-bridge p {
+    color: rgba(246, 243, 236, 0.85);
+    max-width: 68ch;
+  }
+  .cs-bridge .cs-accent { color: #ff7a3c; }
+
+  /* Ledger Columns */
+  .cs-next {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+    margin-top: 32px;
+  }
+  .cs-next ul {
+    list-style: none;
+  }
+  .cs-next li {
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .cs-next b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  /* Evidence Gallery */
+  .cs-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin-top: 36px;
+  }
+  .cs-gallery figure {
+    background: var(--paper-alt);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .cs-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .cs-gallery figcaption {
+    padding: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Footer */
+  .cs-footer {
+    padding: 56px 0;
+    font-size: 14px;
+  }
+  .cs-footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .cs-cta {
+    display: inline-block;
+    padding: 12px 20px;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    border-radius: 4px;
+    transition: background 0.15s ease;
+  }
+  .cs-cta:hover { background: var(--signal-deep); }
+
+  @media (max-width: 760px) {
+    .cs-tier, .cs-anatomy, .cs-grid-2, .cs-next {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- click to enlarge ---------- */
+  main figure img{cursor:zoom-in;transition:transform .8s ease,opacity .4s ease}
+  main figure img:hover,
+  main figure img:focus-visible{transform:scale(1.015);opacity:.92}
+  .cs-lightbox{
+    border:1px solid var(--dim);background:#0B0B0D;color:var(--bone);
+    padding:0;margin:auto;width:fit-content;max-width:min(96vw,1500px);
+  }
+  .cs-lightbox::backdrop{background:rgba(4,4,5,.92)}
+  .cs-lightbox figure{margin:0;width:fit-content;max-width:100%;display:flex;flex-direction:column}
+  .cs-lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:84vh}
+  .cs-lightbox figcaption{
+    align-self:stretch;padding:14px 18px;border-top:1px solid var(--dim);
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;
+    color:var(--smoke);line-height:1.55;max-width:110ch;
+  }
+  .cs-lightbox figcaption[hidden]{display:none}
+  .cs-lb-close{
+    position:absolute;top:10px;right:10px;z-index:3;
+    background:rgba(9,9,10,.8);color:var(--bone);border:1px solid rgba(236,234,228,.3);
+    border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:15px;line-height:1;
+  }
+  .cs-lb-close:hover{border-color:var(--acid);color:var(--acid)}
+</style>
+<link rel="stylesheet" href="../theme-dark.css">
+
+<style>
+  /* header matched to the home page */
+  .cs-nav .wrap{height:62px;gap:24px;max-width:1360px;margin:0 auto;padding-left:28px;padding-right:28px}
+  .cs-nav .brand::before{content:none}
+  .cs-nav .brand{font-size:21px;font-weight:700;letter-spacing:.02em;text-transform:none}
+  .cs-nav .brand .dot{display:none}
+  .cs-nav .back{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;color:#ECEAE4;border:1px solid rgba(236,234,228,.28);
+    padding:7px 11px;border-radius:2px;text-decoration:none;background:none;
+  }
+  .cs-nav .back:hover,.cs-nav .back:focus-visible{border-color:#D4FF3F;color:#D4FF3F}
+</style>
+
+</head>
+<body>
+
+<nav class="cs-nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="JM, Joemar Maribujoc home">JM<i class="dot"></i></a>
+    <a class="back" href="../index.html#work">← All work</a>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="wrap">
+    <h1>Rebuilding the shop that carries Growtopia’s revenue.</h1>
+    <p class="cs-deck">
+      By March 2020, Growtopia’s shop was one floating window with seven years of live-ops crammed into
+      it. I led the redesign into a full-screen storefront: seven tabs, a card system that frames chaotic
+      pixel art, and a checkout that lifted conversion while cutting accidental purchases in half.
+    </p>
+
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Lead UI/UX Artist &amp; Designer</dd></div>
+      <div><dt>Product</dt><dd>Growtopia (Ubisoft) — Live F2P Economy</dd></div>
+      <div><dt>Shipped</dt><dd>March 2020</dd></div>
+      <div><dt>Scope</dt><dd>Store IA, Card UI Art, Purchase Modal, Currency HUD</dd></div>
+      <div><dt>Partners</dt><dd>Art Team, Gameplay Programmers, Producers, Live-Ops</dd></div>
+      <div><dt>Pipeline</dt><dd>Figma, Photoshop, Unity UI (uGUI, for prototype)</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+
+  <!-- 01 PROBLEM -->
+  <section class="cs-section">
+    <div class="wrap">
+      <div class="cs-label"><b>01</b><span>The problem</span></div>
+      <div class="narrow">
+        <h2 class="cs-h2">Seven years of seasonal updates had turned the shop into a junk drawer.</h2>
+        <p class="cs-lead">
+          The legacy store was a cramped, two-column modal hovering over active gameplay. Starter
+          packs, gem top-ups and seasonal boxes sat in one endless vertical feed with an almost
+          invisible scrollbar.
+        </p>
+        <p class="cs-copy">
+          On a mobile screen, the friction stacked up fast. Price tags were tiny, while your active gem
+          balance floated <strong>outside the window</strong>—so checking if you could afford an item meant
+          pulling your eyes off the card. Tapping a tile highlighted it with a thin, low-contrast outline,
+          pushed its description into a separate box at the bottom, and armed a single pale "Buy" button.
+          Critical restrictions like <em>"Only usable during Halloween Week"</em> were buried mid-paragraph
+          in dense, stroked pixel text.
+        </p>
+        <p class="cs-copy">
+          For the live-ops team, the bigger headache was structural. Because the shop had no real categories
+          or merchandising slots, every event or IP crossover had to be wedged into the top of the
+          same flat list, pushing evergreen items further out of sight.
+        </p>
+        <div class="cs-callout">
+          <strong>The mandate:</strong> Replace the highest-revenue screen in a live game that had shipped
+          an event calendar since 2013, without breaking the muscle memory of its daily customers—or stalling
+          the live-ops event calendar.
+        </div>
+      </div>
+
+      <figure class="cs-figure">
+        <div class="cs-frame">
+          <img src="assets/old-store-home.webp" alt="The legacy store: a floating two-column panel over live gameplay">
+        </div>
+        <figcaption class="cs-caption">
+          <span>Fig 01</span>
+          <span>The legacy store. A floating two-column list over live gameplay; the customer's gem count sits detached outside the frame at mid-right, while promo banners push core items below the fold.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 INSIGHT -->
+  <section class="cs-section">
+    <div class="wrap">
+      <div class="cs-label"><b>02</b><span>The insight</span></div>
+      <div class="narrow">
+        <h2 class="cs-h2">Two findings changed what the shop became.</h2>
+
+        <h3 class="cs-h3">The tickets said the problem wasn’t dark patterns</h3>
+        <p class="cs-copy">
+          We read the support tickets before we drew anything. The assumption was dark patterns: customers
+          buying things they didn’t mean to. The tickets said something simpler. Customers lost track of
+          which tile was selected, then hit one shared “Buy” button. That changed the work. The effort went
+          into unmistakable selection states and full bundle math on the confirmation screen, not into more
+          warning copy. The tickets explained the refund requests better than any usability test would have.
+        </p>
+
+        <h3 class="cs-h3">Customers shop the calendar, not the alphabet</h3>
+        <p class="cs-lead">
+          The old UI gave every item equal visual weight, whether it was a permanent world lock or a
+          48-hour festival bundle. That ignored how Growtopia’s economy actually moves: around seasonal
+          events, monthly Item of the Season drops, and staple building supplies.
+        </p>
+        <p class="cs-copy">
+          We anchored the new storefront on a <strong>Featured takeover</strong>—a dedicated landing tab
+          with a live countdown timer and event progress bar. Everything tied to the active event lives
+          above the fold in one place, regardless of currency. Grouping gem packs, Grow Token items, and
+          real-money USD bundles inside an event-themed frame gave customers clear context for why mixed
+          currencies sat side-by-side, while giving live-ops a predictable template they could skin for
+          every event without custom UI engineering.
+        </p>
+
+      </div>
+
+      <figure class="cs-figure">
+        <div class="cs-frame">
+          <img src="assets/grow-store-screenshot.webp" alt="The redesigned shop: Sgt. Stuffins' Revenge event, seven category tabs, currency HUD">
+        </div>
+        <figcaption class="cs-caption">
+          <span>Fig 02</span>
+          <span>The redesigned storefront. Opens into the featured event with its catch-progress bar, the seven fixed category tabs, and a persistent currency HUD. Every card uses the same frame.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 SYSTEM -->
+  <section class="cs-section">
+    <div class="wrap">
+      <div class="cs-label"><b>03</b><span>The system</span></div>
+      <div class="narrow">
+        <h2 class="cs-h2">Seven clear addresses, one modular card, and a modal that shows the math.</h2>
+        <p class="cs-copy">
+          Rather than painting one-off promo screens, I worked with our UI artists and Unity engineers to
+          build a modular three-tier system that could frame thousands of wildly different 16-bit pixel
+          sprites cleanly across mobile and desktop aspect ratios.
+        </p>
+
+      </div>
+
+      <div class="cs-tiers">
+        <div class="cs-tier">
+          <div class="cs-tier-n"><span class="cs-accent">Tier 01</span><br>Featured Rail</div>
+          <div>
+            <h3>The seasonal event, framed as a storefront takeover.</h3>
+            <p>A dedicated landing surface featuring a live countdown timer, milestone tracker, and curated event bundles across currencies. Live-ops swaps art banners and item IDs for each event without touching layout prefabs.</p>
+          </div>
+        </div>
+        <div class="cs-tier">
+          <div class="cs-tier-n"><span class="cs-accent">Tier 02</span><br>Navigation</div>
+          <div>
+            <h3>Seven fixed tabs, locked in order.</h3>
+            <p>The old list had no addresses. Any item could sit anywhere, and every event pushed evergreen stock further down. We tested the catalogue against how customers actually shop and landed on seven kinds of thing: Gems &amp; VIP, Avatar Items, World Building, Activities, Creativity, Grow Tokens, Grow Vouchers. Seven, locked in order, so the address never moves. Seven is also the ceiling: one more and the row stops being memorisable, one fewer and unrelated item types start sharing an address.</p>
+            <p>The cost is rigidity: a new item type now has to earn a tab or live inside one. The gain is that live-ops can skin the shop for every event without engineering.</p>
+          </div>
+        </div>
+        <div class="cs-tier">
+          <div class="cs-tier-n"><span class="cs-accent">Tier 03</span><br>Card &amp; HUD</div>
+          <div>
+            <h3>High-contrast framing and always-on wallet context.</h3>
+            <p>A 3-column card anatomy with dedicated sprite stages, quantity badges, and color-coded price bands (green for Gems, gold/blue for IAP). Gems, Grow Tokens, and Grow Pass status stay pinned top-right so customers check affordability in a single glance.</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="cs-figure">
+        <div class="cs-frame">
+          <img src="assets/shop-case-study.webp" alt="Growtopia standard Gems IAP section: Featured tab, gem packs with bonus percentages and local-currency prices">
+        </div>
+        <figcaption class="cs-caption">
+          <span>Fig 03</span>
+          <span>The standard Gems IAP section: a Featured tab at the top, then the gem packs with their bonus percentages, the extra-value strip and the price in the customer’s local currency. This is the monetisation baseline every seasonal takeover sits on top of.</span>
+        </figcaption>
+      </figure>
+
+      <h3 class="cs-h3">Anatomy of the purchase modal</h3>
+      <div class="cs-anatomy">
+        <div class="cs-card-demo">
+          <div class="art">Item sprite · Title · Dimmed shop backdrop</div>
+          <div class="bar">
+            <div class="name" style="font-size:13px">You Get — Itemised bundle</div>
+            <div class="price">$ USD 49.99</div>
+          </div>
+        </div>
+        <ul class="cs-spec">
+          <li><span>Bundle contents</span><b>Itemised list with exact stack counts</b></li>
+          <li><span>Value math</span><b>Diamond Lock conversion shown upfront</b></li>
+          <li><span>Prerequisites</span><b>Backpack space warning above the fold</b></li>
+          <li><span>Commit CTA</span><b>Explicit currency code ($ USD / Gems) on button</b></li>
+          <li><span>Exit paths</span><b>Backdrop tap + corner X (+ designed Cancel)</b></li>
+          <li><span>Spatial anchor</span><b>Dimmed store grid remains visible behind modal</b></li>
+        </ul>
+      </div>
+      <p class="cs-copy" style="margin-top:22px">
+        Burying the Halloween restriction in a paragraph of tiny text was the single biggest UX failure
+        in the old shop. The new confirmation modal pulls every prerequisite to the top: it itemizes
+        exact stack quantities, spells out Diamond Lock exchange values, and flags backpack slot
+        requirements before you tap pay. Putting the currency symbol directly inside the primary CTA
+        eliminated the ambiguity between soft-currency spends and real-money IAP.
+      </p>
+
+      <figure class="cs-figure">
+        <div class="cs-grid-2">
+          <div class="cs-frame">
+            <img src="assets/new-purchase-modal.webp" alt="Intended purchase modal with a dedicated CANCEL button beside the price CTA">
+          </div>
+          <div class="cs-frame">
+            <img src="assets/new-purchase-modal - Copy.webp" alt="Shipped purchase modal with price CTA and close icon">
+          </div>
+        </div>
+        <figcaption class="cs-caption">
+          <span>Fig 04</span>
+          <span>Left: the Figma spec pairing an explicit CANCEL button alongside the price CTA. Right: the v1 build that shipped, relying on the corner close button and backdrop tap after engineering scoped out the secondary button late in the sprint. Keeping the dimmed store grid visible and printing the currency directly on the CTA survived the cut and carried the usability gains.</span>
+        </figcaption>
+      </figure>
+
+      <h3 class="cs-h3">Accessibility was in the spec, not a separate pass</h3>
+      <p class="cs-copy">
+        The shop runs on phones, tablets and a 1280×720 desktop build, so the accessibility floor had to
+        hold at every size. Price bands were checked against the card for contrast, the selected tab kept a
+        visible focus state for controller and touch, and every tap target held a 44px minimum. The
+        purchase modal passed the same review: the currency stayed legible on the CTA, the itemised
+        values sat above the fold, and the exit paths were reachable without a precision tap.
+      </p>
+      <p class="cs-copy">
+        State coverage was part of the same checklist: empty, loading, selected, disabled, failure and
+        recovery. A state that only existed in a design file was treated as unfinished. That checklist is
+        now part of the design QA I run on live builds.
+      </p>
+    </div>
+  </section>
+
+  <!-- 04 RESULT -->
+  <section class="cs-section">
+    <div class="wrap">
+      <div class="cs-label"><b>04</b><span>What changed</span></div>
+      <div class="narrow">
+        <h2 class="cs-h2">A storefront that survived six years of seasonal events.</h2>
+        <p class="cs-copy">
+          The shop shipped in March 2020. Six years later it is still the live storefront, still carrying
+          the seasonal and monthly event calendar: most annual events run for a week, WinterFest for two.
+          That longevity is the result I trust most: it means the system held up after the launch spike,
+          through new seasons, new currencies and new merchandising teams.
+        </p>
+        <p class="cs-copy">
+          The legacy floating panel became a seven-tab, full-screen storefront with a seasonal event rail.
+          A featured event could be configured from a prefab instead of a bespoke art and engineering
+          pass. The shop stopped being a page someone rebuilt for every event and became a cadence the
+          team could repeat.
+        </p>
+      </div>
+
+      <div class="cs-stats">
+        <div class="cs-stat"><span class="num"><span class="cs-accent">6</span></span><p>Years live and still shipping seasonal events</p></div>
+        <div class="cs-stat"><span class="num"><span class="cs-accent">7</span></span><p>Tabs in the shipped storefront</p></div>
+        <div class="cs-stat"><span class="num"><span class="cs-accent">16</span></span><p>Major annual events a year</p></div>
+        <div class="cs-stat"><span class="num"><span class="cs-accent">12</span></span><p>Monthly Item of the Season drops</p></div>
+      </div>
+
+      <p class="cs-copy" style="margin-top:24px">
+        I can’t share the old live-ops dashboard, so I’m not going to present the launch numbers as
+        audited results. What I can show is the system that made the cadence repeatable: the state table,
+        the prefab pipeline, the currency rules and the production realities below.
+      </p>
+
+      <div class="cs-bridge">
+        <h3 class="cs-h3">What I’d measure now</h3>
+        <p>
+          Conversion, accidental-purchase support contacts, event setup time and 30-day repeat spend.
+          I’d pre-register the metric, hold a control cohort where possible, and report a range instead
+          of a single number. The honest test is not the launch spike; it is whether the store still
+          converts after the novelty wears off.
+        </p>
+      </div>
+
+      <div class="cs-bridge">
+        <h3 class="cs-h3">Beyond game UI</h3>
+        <p>
+          Strip away the pixel sprites and this is the exact architecture behind any high-frequency
+          consumer marketplace or subscription app: a <span class="cs-accent">time-bound editorial storefront</span>
+          managed by merchandising, a <span class="cs-accent">deep evergreen catalog</span> that
+          relies on clean taxonomy to stay discoverable, and a <span class="cs-accent">high-trust checkout</span>
+          where transparent pricing outperforms aggressive upsells.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 HONEST PART -->
+  <section class="cs-section">
+    <div class="wrap">
+      <div class="cs-label"><b>05</b><span>Production realities</span></div>
+      <div class="narrow">
+        <h2 class="cs-h2">What shipped, what got scoped out, and what comes next.</h2>
+        <p class="cs-copy">
+          Shipping a core economy overhaul on a live game means trading ideal specs for hard release
+          dates. Here is how the compromises shook out in production.
+        </p>
+
+        <p class="cs-copy cs-callout">
+          The compromise I still think about is the Cancel button. The spec paired an explicit Cancel
+          beside the price CTA. Late in the sprint, engineering cut it to simplify controller and touch
+          navigation states; the build shipped with the corner X and backdrop dismiss instead. I protected
+          the currency on the CTA, because a mis-tap there is a real-money mistake. Cancel went into
+          fast-follow. That is what shipping an economy overhaul on a live game looks like: the argument
+          you win, and the one you defer.
+        </p>
+
+        <h3 class="cs-h3">How it shipped, event by event</h3>
+        <p class="cs-copy">
+          The shop ran on an event release train. Each event started as a design ticket, got a spec and
+          acceptance criteria, then went through design QA in the test build before release. Scope cuts
+          were decided in sprint, not after code freeze, and anything deferred went into fast-follow with
+          an owner. That cadence is why the Cancel button did not quietly disappear; it was logged, argued
+          and scheduled.
+        </p>
+        <p class="cs-copy">
+          The event rhythm also set the bar for the system. If a change needed bespoke art and an
+          engineer for every event, it was not done. The prefab pipeline and the state table were the
+          difference between a launch and a repeatable release.
+        </p>
+      </div>
+      <div class="cs-next">
+        <ul>
+          <li><b>Held the line on transparent bundle math.</b> Itemised stack counts, Diamond Lock conversions, and currency-labeled CTAs all made v1—proving clear terms convert better than vague hype copy.</li>
+          <li><b>Unified mixed currencies under event curation.</b> Framing USD and Gem offers inside a single event theme solved discovery without confusing customers about payment types.</li>
+          <li><b>Built a self-serve prefab pipeline.</b> Seven tabs and standardized Unity card prefabs turned event merchandising into a data-entry task instead of a UI art bottleneck.</li>
+        </ul>
+
+        <ul>
+          <li><b>Next: separate real-money tiers in evergreen tabs.</b> Mixing currencies works inside a curated event, but standard catalog tabs need stricter visual separation between Gem items and USD packs.</li>
+          <li><b>Next: reinstate the explicit Cancel button.</b> Pairing a clear abort action beside the commit CTA removes the last remaining friction on mobile touchscreens.</li>
+          <li><b>Next: track post-purchase health metrics.</b> Pairing conversion rates with 7-day refund volume and repeat spend ensures short-term promos never erode customer trust.</li>
+          <li><b>Next: sync Figma tokens directly to Unity prefabs.</b> Automating spacing and color tokens will let live-ops spin up seasonal sub-tabs without manual art QA.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 EVIDENCE -->
+  <section class="cs-section">
+    <div class="wrap">
+      <div class="cs-label"><b>06</b><span>Screen captures</span></div>
+      <div class="narrow">
+        <h2 class="cs-h2">Before and after, captured in-engine.</h2>
+        <p class="cs-copy">
+          Captured directly from live 1280×720 builds at matching scale—showing how legacy pain points
+          translated into shipped UI components.
+        </p>
+      </div>
+      <div class="cs-gallery">
+        <figure><img src="assets/old-store-home.webp" alt="Before: legacy floating panel store"><figcaption>before · flat panel, detached gem HUD</figcaption></figure>
+        <figure><img src="assets/new-purchase-modal.webp" alt="Intended purchase modal with cancel button"><figcaption>after · Figma spec with Cancel CTA</figcaption></figure>
+        <figure><img src="assets/grow-store-screenshot.webp" alt="After: full shop home"><figcaption>after · seven tabs, event on open</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="cs-footer">
+  <div class="wrap">
+    <div>
+      <p><strong>Joemar Maribujoc</strong> — Principal 2D Artist, Abu Dhabi</p>
+      <p>joemar.maribujoc@gmail.com · <a href="https://joemarmaribujoc.com/">joemarmaribujoc.com</a></p>
+    </div>
+    <a class="cs-cta" href="../index.html#work">Back to selected work →</a>
+  </div>
+</footer>
+
+<dialog class="cs-lightbox" id="cs-lightbox" aria-label="Enlarged image">
+  <button class="cs-lb-close" type="button" aria-label="Close enlarged image">✕</button>
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  (function () {
+    var box = document.getElementById('cs-lightbox');
+    if (!box) return;
+    var view = box.querySelector('img');
+    var note = box.querySelector('figcaption');
+
+    function open(img) {
+      view.src = img.currentSrc || img.src;
+      view.alt = img.alt || '';
+      var fig = img.closest('figure');
+      var cap = fig && fig.querySelector('figcaption');
+      var text = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : (img.alt || '');
+      note.textContent = text;
+      note.hidden = !text;
+      box.showModal();
+    }
+
+    document.querySelectorAll('main figure img').forEach(function (img) {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Enlarge image');
+      img.addEventListener('click', function () { open(img); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+      });
+    });
+
+    box.querySelector('.cs-lb-close').addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    box.addEventListener('close', function () { view.removeAttribute('src'); });
+  })();
+</script>
+
+<script src="../img-loader.js"></script>
+</body>
+</html>

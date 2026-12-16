@@ -1,0 +1,23 @@
+# Cloudflare Worker that serves https://www.joemarmaribujoc.com/ui/
+# (and the www host) from this repository.
+#
+# The site files live at the repo root. worker.js strips the /ui prefix before
+# handing the request to the assets binding, so the same files that GitHub shows
+# at the root are the ones served under /ui/. The apex site is a separate Worker
+# ("design"); this one only matches /ui*.
+
+name = "ui-site"
+main = "worker.js"
+compatibility_date = "2026-12-08"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
+run_worker_first = true
+
+routes = [
+  { pattern = "joemarmaribujoc.com/ui*", zone_name = "joemarmaribujoc.com" },
+  { pattern = "www.joemarmaribujoc.com/ui*", zone_name = "joemarmaribujoc.com" }
+]
