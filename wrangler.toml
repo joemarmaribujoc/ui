@@ -5,10 +5,18 @@
 # handing the request to the assets binding, so the same files that GitHub shows
 # at the root are the ones served under /ui/. The apex site is a separate Worker
 # ("design"); this one only matches /ui*.
+#
+# Note: `routes` must stay above the [assets] table so it is read as a
+# top-level Worker setting, not as an assets field.
 
 name = "ui-site"
 main = "worker.js"
 compatibility_date = "2026-12-08"
+
+routes = [
+  { pattern = "joemarmaribujoc.com/ui*", zone_name = "joemarmaribujoc.com" },
+  { pattern = "www.joemarmaribujoc.com/ui*", zone_name = "joemarmaribujoc.com" }
+]
 
 [assets]
 directory = "."
@@ -16,8 +24,3 @@ binding = "ASSETS"
 not_found_handling = "404-page"
 html_handling = "auto-trailing-slash"
 run_worker_first = true
-
-routes = [
-  { pattern = "joemarmaribujoc.com/ui*", zone_name = "joemarmaribujoc.com" },
-  { pattern = "www.joemarmaribujoc.com/ui*", zone_name = "joemarmaribujoc.com" }
-]
